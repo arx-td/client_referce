@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════
+   Layout — App shell (sidebar + topbar + content)
+   ═══════════════════════════════════════════════════════ */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar slot ── */
+
+.sidebarSlot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  width: var(--sidebar-width);
+  transition: width var(--transition-slow);
+}
+
+.sidebarCollapsed .sidebarSlot {
+  width: var(--sidebar-collapsed);
+}
+
+/* ── Main area ── */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: margin-left var(--transition-slow);
+}
+
+.sidebarCollapsed .main {
+  margin-left: var(--sidebar-collapsed);
+}
+
+/* ── Content area ── */
+
+.content {
+  flex: 1;
+  padding: var(--space-6);
+  overflow-y: auto;
+  animation: fadeSlideIn 0.35s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Overlay ── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--surface-overlay);
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Responsive — Tablet ── */
+
+@media (max-width: 1024px) {
+  .sidebarSlot {
+    width: var(--sidebar-collapsed);
+  }
+
+  .sidebarCollapsed .sidebarSlot {
+    width: var(--sidebar-collapsed);
+  }
+
+  .main {
+    margin-left: var(--sidebar-collapsed);
+  }
+
+  .sidebarCollapsed .main {
+    margin-left: var(--sidebar-collapsed);
+  }
+}
+
+/* ── Responsive — Mobile ── */
+
+@media (max-width: 768px) {
+  .sidebarSlot {
+    width: var(--sidebar-width);
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow);
+    z-index: 200;
+  }
+
+  .sidebarSlot.mobileOpen {
+    transform: translateX(0);
+  }
+
+  .sidebarCollapsed .sidebarSlot {
+    width: var(--sidebar-width);
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .sidebarCollapsed .main {
+    margin-left: 0;
+  }
+
+  .content {
+    padding: var(--space-4);
+  }
+}
